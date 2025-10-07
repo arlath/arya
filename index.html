@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.Aryasatya Lathif - Biodata</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1a26;
+            color: #b3e5fc;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at top left, #0d1a26, #1a3045, #0d1a26);
+        }
+        .text-neon {
+            color: #8cffff;
+            text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff, 0 0 15px #00ffff;
+        }
+        .bg-neon-gradient {
+            background-image: linear-gradient(135deg, #1f2d40 0%, #0d1a26 100%);
+        }
+        .glow-border {
+            border: 2px solid #00ffff;
+            box-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff inset;
+        }
+        .card {
+            background-color: #1a3045;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 255, 255, 0.2), 0 10px 20px rgba(0, 255, 255, 0.1);
+            transition: all 0.3s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 8px rgba(0, 255, 255, 0.4), 0 12px 24px rgba(0, 255, 255, 0.2);
+        }
+        .canvas-container {
+            width: 100%;
+            height: 400px;
+        }
+        .lang-button {
+            background-color: transparent;
+            border: 2px solid #00ffff;
+            color: #00ffff;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+        }
+        .lang-button:hover, .lang-button.active {
+            background-color: #00ffff;
+            color: #1a3045;
+            box-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+        }
+    </style>
+</head>
+<body class="p-8">
+
+    <!-- 3D Globe with Three.js -->
+    <div class="fixed top-0 left-0 w-full h-full -z-10 opacity-30">
+        <canvas id="globeCanvas"></canvas>
+    </div>
+
+    <!-- Header -->
+    <header class="text-center mb-16 relative z-10">
+        <div class="flex justify-center gap-4 mb-4">
+            <button class="lang-button active" onclick="setLanguage('id')">ID</button>
+            <button class="lang-button" onclick="setLanguage('en')">EN</button>
+            <button class="lang-button" onclick="setLanguage('jw')">JW</button>
+            <button class="lang-button" onclick="setLanguage('ar')">AR</button>
+        </div>
+        <div class="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden border-4 border-neon-gradient glow-border">
+            <img src="arya.jpg" alt="Avatar" class="w-full h-full object-cover">
+        </div>
+        <h1 class="text-5xl md:text-6xl font-bold text-neon mb-2" data-lang="name">M. Aryasatya Lathif</h1>
+        <p class="text-lg md:text-xl text-white" data-lang="header-title">Siswa SMK Ma'arif NU Tirto</p>
+    </header>
+
+    <main class="container mx-auto max-w-7xl relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <!-- Biodata Diri -->
+            <section class="card p-8">
+                <h2 class="text-3xl font-bold text-neon mb-4" data-lang="section-title-1">Biodata Diri</h2>
+                <div class="space-y-2 text-white">
+                    <p><strong data-lang="name-label">Nama:</strong> <span data-lang="name-content">M. Aryasatya Lathif</span></p>
+                    <p><strong data-lang="dob-label">Tempat, tanggal lahir:</strong> <span data-lang="dob-content">Pekalongan, 26 Mei 2008</span></p>
+                    <p><strong data-lang="address-label">Alamat:</strong> <span data-lang="address-content">Desa Mayangan RT 18 RW 06, Mayangan, Pekalongan</span></p>
+                    <p><strong data-lang="gender-label">Jenis Kelamin:</strong> <span data-lang="gender-content">Laki-laki</span></p>
+                    <p><strong data-lang="religion-label">Agama:</strong> <span data-lang="religion-content">Islam</span></p>
+                    <p><strong data-lang="nationality-label">Kewarganegaraan:</strong> <span data-lang="nationality-content">Indonesia</span></p>
+                    <p><strong data-lang="status-label">Status:</strong> <span data-lang="status-content">Pelajar</span></p>
+                    <p><strong data-lang="email-label">Email:</strong> <span data-lang="email-content">arlathhh125@gmail.com</span></p>
+                    <p><strong data-lang="phone-label">No Telpon:</strong> <span data-lang="phone-content">085643179282</span></p>
+                </div>
+            </section>
+
+            <!-- Moto & Bahasa -->
+            <section class="card p-8 flex flex-col justify-center items-center text-center">
+                <h2 class="text-3xl font-bold text-neon mb-4" data-lang="section-title-2">Moto Hidup</h2>
+                <p class="text-xl italic text-white mb-6" data-lang="motto-content">"Jangan mudah terperdaya orang lain"</p>
+                <div class="space-y-2 text-white text-lg">
+                    <p><strong data-lang="language-label">Bahasa:</strong> <span data-lang="language-content">Indonesia, Inggris, Jawa, Arab</span></p>
+                    <p><strong data-lang="javanese-script-label">Aksara Jawa:</strong> <span data-lang="javanese-script-content">ꦄꦏ꧀ꦱꦫꦗꦮꦧꦲꦱꦤ꧀ꦢꦸꦤꦶꦪ</span></p>
+                    <p><strong data-lang="javanese-latin-label">Jawa Latin:</strong> <span data-lang="javanese-latin-content">Aksara Jawa ingkang sae</span></p>
+                </div>
+            </section>
+
+            <!-- Pendidikan -->
+            <section class="card p-8">
+                <h2 class="text-3xl font-bold text-neon mb-4" data-lang="section-title-3">Pendidikan</h2>
+                <ul class="list-disc list-inside space-y-2 text-white" data-lang="education-list">
+                    <li>SDN 1 Kepatihan (2013-2019)</li>
+                    <li>SMPN 1 Wiradesa (2021-2024)</li>
+                    <li>SMK Ma'arif NU Tirto (2024 - Sekarang)</li>
+                </ul>
+            </section>
+
+            <!-- Keterampilan -->
+            <section class="card p-8">
+                <h2 class="text-3xl font-bold text-neon mb-4" data-lang="section-title-4">Keterampilan</h2>
+                <ul class="list-disc list-inside space-y-2 text-white" data-lang="skills-list">
+                    <li>Mendesain grafis dengan Canva</li>
+                    <li>Menginstal Debian 11</li>
+                    <li>Bermain game</li>
+                </ul>
+            </section>
+
+            <!-- Pengalaman -->
+            <section class="card p-8">
+                <h2 class="text-3xl font-bold text-neon mb-4" data-lang="section-title-5">Riwayat Hidup / Pengalaman</h2>
+                <p class="text-white" data-lang="experience-content">Mengikuti study tour ke Jakarta saat kelas 10.</p>
+            </section>
+
+            <!-- Prestasi -->
+            <section class="card p-8">
+                <h2 class="text-3xl font-bold text-neon mb-4" data-lang="section-title-6">Prestasi</h2>
+                <ul class="list-disc list-inside space-y-2 text-white" data-lang="achievements-list">
+                    <li>Juara 2 lomba lari</li>
+                    <li>Juara 2 lomba Bahasa Inggris</li>
+                    <li>Juara 1 lomba game Free Fire</li>
+                </ul>
+            </section>
+
+            <!-- Minat & Harapan -->
+            <section class="card p-8">
+                <h2 class="text-3xl font-bold text-neon mb-4" data-lang="section-title-7">Minat & Harapan</h2>
+                <div class="space-y-4 text-white">
+                    <div>
+                        <h3 class="font-bold text-xl text-neon" data-lang="interests-title">Minat</h3>
+                        <ul class="list-disc list-inside ml-4" data-lang="interests-list">
+                            <li><strong>Belajar:</strong> Belajar kripto dan trading</li>
+                            <li><strong>Teknologi:</strong> Tertarik mempelajari komputer, internet, dan jaringan</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl text-neon" data-lang="future-hopes-title">Harapan Masa Depan</h3>
+                        <p data-lang="future-hopes-content">Membahagiakan orang tua</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistik Kegiatan & Hobi -->
+            <section class="card p-8">
+                <h2 class="text-3xl font-bold text-neon mb-4" data-lang="section-title-8">Statistik & Hobi</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <h3 class="font-bold text-xl text-neon mb-2" data-lang="daily-activity-chart-title">Kegiatan Sehari-hari</h3>
+                        <canvas id="dailyActivityChart"></canvas>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl text-neon mb-2" data-lang="hobby-interest-chart-title">Minat Hobi</h3>
+                        <canvas id="hobbyRadarChart"></canvas>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl text-neon mb-2" data-lang="hobby-percentage-chart-title">Persentase Hobi</h3>
+                        <canvas id="hobbyPieChart"></canvas>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl text-neon mb-2" data-lang="hobby-variation-chart-title">Variasi Hobi</h3>
+                        <canvas id="hobbyBarChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tabel Data -->
+            <section class="card p-8 md:col-span-2">
+                <h2 class="text-3xl font-bold text-neon mb-4" data-lang="section-title-9">Ringkasan Data</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left table-auto border-collapse">
+                        <thead class="text-neon border-b-2 border-neon-gradient">
+                            <tr>
+                                <th class="py-2 px-4" data-lang="table-header-1">Kategori</th>
+                                <th class="py-2 px-4" data-lang="table-header-2">Deskripsi</th>
+                                <th class="py-2 px-4" data-lang="table-header-3">Data</th>
+                                <th class="py-2 px-4" data-lang="table-header-4">Persentase</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-white">
+                            <tr class="border-b border-gray-700">
+                                <td class="py-2 px-4" data-lang="table-category-1"><strong>Prestasi</strong></td>
+                                <td class="py-2 px-4" data-lang="table-description-1">Jumlah total</td>
+                                <td class="py-2 px-4">2</td>
+                                <td class="py-2 px-4"></td>
+                            </tr>
+                            <tr class="border-b border-gray-700">
+                                <td class="py-2 px-4"></td>
+                                <td class="py-2 px-4" data-lang="table-description-2">Prestasi Akademik</td>
+                                <td class="py-2 px-4">1</td>
+                                <td class="py-2 px-4">50%</td>
+                            </tr>
+                            <tr class="border-b border-gray-700">
+                                <td class="py-2 px-4"></td>
+                                <td class="py-2 px-4" data-lang="table-description-3">Prestasi Non-Akademik</td>
+                                <td class="py-2 px-4">2</td>
+                                <td class="py-2 px-4"></td>
+                            </tr>
+                            <tr class="border-b border-gray-700">
+                                <td class="py-2 px-4" data-lang="table-category-2"><strong>Kegiatan Mingguan</strong></td>
+                                <td class="py-2 px-4" data-lang="table-description-4">Total jam/minggu</td>
+                                <td class="py-2 px-4">146 jam</td>
+                                <td class="py-2 px-4"></td>
+                            </tr>
+                            <tr class="border-b border-gray-700">
+                                <td class="py-2 px-4"></td>
+                                <td class="py-2 px-4" data-lang="table-description-5">Rata-rata per hari</td>
+                                <td class="py-2 px-4">20,85 jam</td>
+                                <td class="py-2 px-4"></td>
+                            </tr>
+                            <tr class="border-b border-gray-700">
+                                <td class="py-2 px-4" data-lang="table-category-3"><strong>Hobi</strong></td>
+                                <td class="py-2 px-4" data-lang="table-description-6">Modus hobi</td>
+                                <td class="py-2 px-4" data-lang="table-data-1">Bermain Game</td>
+                                <td class="py-2 px-4">50%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Foto Keterampilan -->
+            <section class="card p-8 md:col-span-2">
+                <h2 class="text-3xl font-bold text-neon mb-6" data-lang="section-title-10">Foto Keterampilan</h2>
+                <div class="flex justify-center">
+                    <!-- Elemen DIV yang bisa diklik. Ganti URL di bawah dengan URL gambar resolusi tinggi Anda. -->
+                    <div class="w-full max-w-lg aspect-[16/9] rounded-lg overflow-hidden glow-border p-1 bg-gray-800 cursor-pointer" onclick="openModal('skill.jpg')">
+                        <!-- Kode IMG ada di sini -->
+                        <img id="skillImage" src="skill.jpg" alt="Foto Keterampilan (misalnya: desain grafis)" class="w-full h-full object-cover rounded-md opacity-70 hover:opacity-100 transition duration-300">
+                    </div>
+                </div>
+                <p class="text-center text-sm italic text-gray-400 mt-4" data-lang="photo-caption"></p>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center mt-16 pb-8 relative z-10">
+        <p class="text-white italic" data-lang="footer-quote">"Jangan menyerah hanya dengan 1 kali kegagalan"</p>
+        <p class="text-neon mt-2">&mdash; Arya</p>
+    </footer>
+
+    <!-- Image Modal (Pencet untuk melihat lebih besar) -->
+    <div id="imageModal" class="fixed inset-0 bg-black bg-opacity-80 z-50 hidden flex justify-center items-center p-4" onclick="closeModal()">
+        <div class="max-w-4xl max-h-full bg-transparent relative" onclick="event.stopPropagation()">
+            <!-- Tombol Tutup -->
+            <button class="absolute -top-10 right-0 text-white text-3xl font-bold p-2 hover:text-neon transition" onclick="closeModal()">
+                &times;
+            </button>
+            <img id="modalImage" src="skill.jpg" alt="Zoomed Skill Photo" class="max-w-full max-h-[90vh] rounded-lg shadow-2xl glow-border">
+        </div>
+    </div>
+
+
+    <script>
+        // Three.js 3D Globe
+        const canvas = document.getElementById('globeCanvas');
+        const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 2.5;
+
+        // Globe Geometry
+        const geometry = new THREE.SphereGeometry(1.2, 32, 32);
+        const material = new THREE.MeshBasicMaterial({
+            color: 0x00ffff,
+            wireframe: true
+        });
+        const globe = new THREE.Mesh(geometry, material);
+        scene.add(globe);
+
+        // Animation Loop
+        function animate() {
+            requestAnimationFrame(animate);
+            globe.rotation.y += 0.005;
+            renderer.render(scene, camera);
+        }
+        window.onload = animate;
+
+        // Resize handler
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Chart.js
+        const chartColors = ['#00ffff', '#b3e5fc', '#8cffff', '#00e5ff', '#80dfff'];
+        
+        // Daily Activity Chart (Bar Chart)
+        const dailyActivityData = {
+            labels: ['Tidur', 'Sekolah', 'Belajar Mandiri', 'Hobi', 'Bersih-bersih', 'Lain-lain'],
+            datasets: [{
+                label: 'Jam Per Minggu',
+                data: [42, 40, 5, 24, 7, 28],
+                backgroundColor: chartColors,
+                borderColor: chartColors,
+                borderWidth: 1,
+            }]
+        };
+        const dailyActivityConfig = {
+            type: 'bar',
+            data: dailyActivityData,
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    title: {
+                        display: true,
+                        text: 'Kegiatan Sehari-hari (Jam/Minggu)',
+                        color: '#b3e5fc'
+                    },
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                        ticks: { color: '#b3e5fc' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#b3e5fc' }
+                    }
+                }
+            }
+        };
+        new Chart(document.getElementById('dailyActivityChart'), dailyActivityConfig);
+
+        // Hobby Radar Chart
+        const hobbyRadarData = {
+            labels: ['Bermain Game', 'Olahraga', 'Belajar'],
+            datasets: [{
+                label: 'Tingkat Minat (1-10)',
+                data: [10, 8, 9],
+                fill: true,
+                backgroundColor: 'rgba(0, 255, 255, 0.2)',
+                borderColor: '#00ffff',
+                pointBackgroundColor: '#00ffff',
+                pointBorderColor: '#fff',
+                pointHoverBackgroundColor: '#fff',
+                pointHoverBorderColor: '#00ffff'
+            }]
+        };
+        const hobbyRadarConfig = {
+            type: 'radar',
+            data: hobbyRadarData,
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    title: {
+                        display: true,
+                        text: 'Tingkat Minat Hobi',
+                        color: '#b3e5fc'
+                    }
+                },
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(255, 255, 255, 0.2)' },
+                        grid: { color: 'rgba(255, 255, 255, 0.2)' },
+                        pointLabels: { color: '#b3e5fc' },
+                        ticks: {
+                            display: false,
+                            max: 10,
+                            beginAtZero: true
+                        }
+                    }
+                }
+            }
+        };
+        new Chart(document.getElementById('hobbyRadarChart'), hobbyRadarConfig);
+
+        // Hobby Pie Chart
+        const hobbyPieData = {
+            labels: ['Bermain Game', 'Belajar', 'Olahraga'],
+            datasets: [{
+                data: [50, 20, 30],
+                backgroundColor: ['#00ffff', '#8cffff', '#b3e5fc'],
+                hoverBackgroundColor: ['#00e5ff', '#7cfff0', '#a3d9f0'],
+                borderWidth: 2,
+                borderColor: '#1a3045'
+            }]
+        };
+        const hobbyPieConfig = {
+            type: 'pie',
+            data: hobbyPieData,
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { color: '#b3e5fc' }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Persentase Hobi',
+                        color: '#b3e5fc'
+                    }
+                }
+            }
+        };
+        new Chart(document.getElementById('hobbyPieChart'), hobbyPieConfig);
+
+        // Hobby Bar Chart
+        const hobbyBarData = {
+            labels: ['Bermain Game', 'Belajar', 'Olahraga'],
+            datasets: [{
+                label: 'Persentase',
+                data: [50, 20, 30],
+                backgroundColor: chartColors,
+                borderWidth: 1,
+                borderColor: chartColors,
+            }]
+        };
+        const hobbyBarConfig = {
+            type: 'bar',
+            data: hobbyBarData,
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    title: {
+                        display: true,
+                        text: 'Persentase Hobi (Bar Chart)',
+                        color: '#b3e5fc'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                        ticks: { color: '#b3e5fc' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#b3e5fc' }
+                    }
+                }
+            }
+        };
+        new Chart(document.getElementById('hobbyBarChart'), hobbyBarConfig);
+
+        // Modal Functions
+        function openModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            modalImage.src = imageSrc;
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.add('hidden');
+        }
+
+        // Language Translation
+        const translations = {
+            'id': {
+                'header-title': 'Siswa SMK Ma\'arif NU Tirto',
+                'section-title-1': 'Biodata Diri',
+                'name-label': 'Nama:',
+                'dob-label': 'Tempat, tanggal lahir:',
+                'address-label': 'Alamat:',
+                'gender-label': 'Jenis Kelamin:',
+                'religion-label': 'Agama:',
+                'nationality-label': 'Kewarganegaraan:',
+                'status-label': 'Status:',
+                'email-label': 'Email:',
+                'phone-label': 'No Telpon:',
+                'section-title-2': 'Moto Hidup',
+                'motto-content': '"Jangan mudah terperdaya orang lain"',
+                'language-label': 'Bahasa:',
+                'language-content': 'Indonesia, Inggris, Jawa, Arab',
+                'javanese-script-label': 'Aksara Jawa:',
+                'javanese-script-content': 'ꦄꦏ꧀ꦱꦫꦗꦮꦧꦲꦱꦤ꧀ꦢꦸꦤꦶꦪ',
+                'javanese-latin-label': 'Jawa Latin:',
+                'javanese-latin-content': 'Aksara Jawa ingkang sae',
+                'section-title-3': 'Pendidikan',
+                'education-list': '<li>SDN 1 Kepatihan (2013-2019)</li><li>SMPN 1 Wiradesa (2021-2024)</li><li>SMK Ma\'arif NU Tirto (2024 - Sekarang)</li>',
+                'section-title-4': 'Keterampilan',
+                'skills-list': '<li>Mendesain grafis dengan Canva</li><li>Menginstal Debian 11</li><li>Bermain game</li>',
+                'section-title-5': 'Riwayat Hidup / Pengalaman',
+                'experience-content': 'Mengikuti study tour ke Jakarta saat kelas 10.',
+                'section-title-6': 'Prestasi',
+                'achievements-list': '<li>Juara 2 lomba lari</li><li>Juara 2 lomba Bahasa Inggris</li><li>Juara 1 lomba game Free Fire</li>',
+                'section-title-7': 'Minat & Harapan',
+                'interests-title': 'Minat',
+                'interests-list': '<li><strong>Belajar:</strong> Belajar kripto dan trading</li><li><strong>Teknologi:</strong> Tertarik mempelajari komputer, internet, dan jaringan</li>',
+                'future-hopes-title': 'Harapan Masa Depan',
+                'future-hopes-content': 'Membahagiakan orang tua',
+                'section-title-8': 'Statistik & Hobi',
+                'daily-activity-chart-title': 'Kegiatan Sehari-hari',
+                'hobby-interest-chart-title': 'Minat Hobi',
+                'hobby-percentage-chart-title': 'Persentase Hobi',
+                'hobby-variation-chart-title': 'Variasi Hobi',
+                'section-title-9': 'Ringkasan Data',
+                'table-header-1': 'Kategori',
+                'table-header-2': 'Deskripsi',
+                'table-header-3': 'Data',
+                'table-header-4': 'Persentase',
+                'table-category-1': 'Prestasi',
+                'table-description-1': 'Jumlah total',
+                'table-description-2': 'Prestasi Akademik',
+                'table-description-3': 'Prestasi Non-Akademik',
+                'table-category-2': 'Kegiatan Mingguan',
+                'table-description-4': 'Total jam/minggu',
+                'table-description-5': 'Rata-rata per hari',
+                'table-category-3': 'Hobi',
+                'table-description-6': 'Modus hobi',
+                'table-data-1': 'Bermain Game',
+                'section-title-10': 'Foto Keterampilan',
+                'photo-caption': '',
+                'footer-quote': '"Jangan menyerah hanya dengan 1 kali kegagalan"',
+            },
+            'en': {
+                'header-title': 'Student of SMK Ma\'arif NU Tirto',
+                'section-title-1': 'Personal Data',
+                'name-label': 'Name:',
+                'dob-label': 'Place, date of birth:',
+                'address-label': 'Address:',
+                'gender-label': 'Gender:',
+                'religion-label': 'Religion:',
+                'nationality-label': 'Nationality:',
+                'status-label': 'Status:',
+                'email-label': 'Email:',
+                'phone-label': 'Phone Number:',
+                'section-title-2': 'Life Motto',
+                'motto-content': '"Do not be easily deceived by others"',
+                'language-label': 'Languages:',
+                'language-content': 'Indonesian, English, Javanese, Arabic',
+                'javanese-script-label': 'Javanese Script:',
+                'javanese-script-content': 'ꦄꦏ꧀ꦱꦫꦗꦮꦧꦲꦱꦤ꧀ꦢꦸꦤꦶꦪ',
+                'javanese-latin-label': 'Javanese Latin:',
+                'javanese-latin-content': 'Good Javanese script',
+                'section-title-3': 'Education',
+                'education-list': '<li>SDN 1 Kepatihan (2013-2019)</li><li>SMPN 1 Wiradesa (2021-2024)</li><li>SMK Ma\'arif NU Tirto (2024 - Present)</li>',
+                'section-title-4': 'Skills',
+                'skills-list': '<li>Graphic design with Canva</li><li>Debian 11 installation</li><li>Playing games</li>',
+                'section-title-5': 'Experience',
+                'experience-content': 'Participated in a study tour to Jakarta in 10th grade.',
+                'section-title-6': 'Achievements',
+                'achievements-list': '<li>2nd place in a running competition</li><li>2nd place in an English competition</li><li>1st place in a Free Fire game competition</li>',
+                'section-title-7': 'Interests & Future Hopes',
+                'interests-title': 'Interests',
+                'interests-list': '<li><strong>Learning:</strong> Learning crypto and trading</li><li><strong>Technology:</strong> Interested in computers, internet, and networking</li>',
+                'future-hopes-title': 'Future Hopes',
+                'future-hopes-content': 'Make my parents happy',
+                'section-title-8': 'Statistics & Hobbies',
+                'daily-activity-chart-title': 'Daily Activities',
+                'hobby-interest-chart-title': 'Hobby Interest',
+                'hobby-percentage-chart-title': 'Hobby Percentage',
+                'hobby-variation-chart-title': 'Hobby Variation',
+                'section-title-9': 'Data Summary',
+                'table-header-1': 'Category',
+                'table-header-2': 'Description',
+                'table-header-3': 'Data',
+                'table-header-4': 'Percentage',
+                'table-category-1': 'Achievements',
+                'table-description-1': 'Total count',
+                'table-description-2': 'Academic achievements',
+                'table-description-3': 'Non-academic achievements',
+                'table-category-2': 'Weekly Activities',
+                'table-description-4': 'Total hours/week',
+                'table-description-5': 'Average per day',
+                'table-category-3': 'Hobbies',
+                'table-description-6': 'Most frequent hobby',
+                'table-data-1': 'Playing Games',
+                'section-title-10': 'Skills Photo',
+                'photo-caption': '',
+                'footer-quote': '"Do not give up with just one failure"',
+            },
+            'jw': {
+                'header-title': 'Siswa SMK Ma\'arif NU Tirto',
+                'section-title-1': 'Data Pribadi',
+                'name-label': 'Asma:',
+                'dob-label': 'Papan, tanggal lair:',
+                'address-label': 'Alamat:',
+                'gender-label': 'Jenis Kelamin:',
+                'religion-label': 'Agama:',
+                'nationality-label': 'Kewarganegaraan:',
+                'status-label': 'Status:',
+                'email-label': 'Email:',
+                'phone-label': 'Nomer Telpon:',
+                'section-title-2': 'Motto Urip',
+                'motto-content': '"Aja gampang diapusi dening wong liya"',
+                'language-label': 'Basa:',
+                'language-content': 'Indonesia, Inggris, Jawa, Arab',
+                'javanese-script-label': 'Aksara Jawa:',
+                'javanese-script-content': 'ꦄꦏ꧀ꦱꦫꦗꦮꦧꦲꦱꦤ꧀ꦢꦸꦤꦶꦪ',
+                'javanese-latin-label': 'Jawa Latin:',
+                'javanese-latin-content': 'Aksara Jawa ingkang sae',
+                'section-title-3': 'Pendidikan',
+                'education-list': '<li>SDN 1 Kepatihan (2013-2019)</li><li>SMPN 1 Wiradesa (2021-2024)</li><li>SMK Ma\'arif NU Tirto (2024 - Sakmenika)</li>',
+                'section-title-4': 'Katrampilan',
+                'skills-list': '<li>Nggawe desain grafis nganggo Canva</li><li>Nginstal Debian 11</li><li>Dolan game</li>',
+                'section-title-5': 'Riwayat Urip / Pengalaman',
+                'experience-content': 'Melu studi tur menyang Jakarta nalika kelas 10.',
+                'section-title-6': 'Prestasi',
+                'achievements-list': '<li>Juara 2 lomba mlayu</li><li>Juara 2 lomba Basa Inggris</li><li>Juara 1 lomba game Free Fire</li>',
+                'section-title-7': 'Karemenan & Pangarep-arep',
+                'interests-title': 'Karemenan',
+                'interests-list': '<li><strong>Sinau:</strong> Sinau kripto lan trading</li><li><strong>Teknologi:</strong> Seneng sinau komputer, internet, lan jaringan</li>',
+                'future-hopes-title': 'Pangarep-arep Masa Depan',
+                'future-hopes-content': 'Nggawe bungah wong tuwa',
+                'section-title-8': 'Statistik & Hobi',
+                'daily-activity-chart-title': 'Kegiatan Saben Dina',
+                'hobby-interest-chart-title': 'Minat Hobi',
+                'hobby-percentage-chart-title': 'Persentase Hobi',
+                'hobby-variation-chart-title': 'Variasi Hobi',
+                'section-title-9': 'Ringkesan Data',
+                'table-header-1': 'Kategori',
+                'table-header-2': 'Deskripsi',
+                'table-header-3': 'Data',
+                'table-header-4': 'Persentase',
+                'table-category-1': 'Prestasi',
+                'table-description-1': 'Jumlah total',
+                'table-description-2': 'Prestasi Akademik',
+                'table-description-3': 'Prestasi Non-Akademik',
+                'table-category-2': 'Kegiatan Mingguan',
+                'table-description-4': 'Total jam/minggu',
+                'table-description-5': 'Rata-rata saben dina',
+                'table-category-3': 'Hobi',
+                'table-description-6': 'Modus hobi',
+                'table-data-1': 'Dolan Game',
+                'section-title-10': 'Foto Katrampilan',
+                'photo-caption': '',
+                'footer-quote': '"Aja nyerah mung merga siji kegagalan"',
+            },
+            'ar': {
+                'header-title': 'طالب في المدرسة المهنية معارف نو تيرتو',
+                'section-title-1': 'البيانات الشخصية',
+                'name-label': 'الاسم:',
+                'dob-label': 'مكان وتاريخ الميلاد:',
+                'address-label': 'العنوان:',
+                'gender-label': 'الجنس:',
+                'religion-label': 'الديانة:',
+                'nationality-label': 'الجنسية:',
+                'status-label': 'الحالة:',
+                'email-label': 'البريد الإلكتروني:',
+                'phone-label': 'رقم الهاتف:',
+                'section-title-2': 'شعار الحياة',
+                'motto-content': '"لا تنخدع بسهولة بالآخرين"',
+                'language-label': 'اللغات:',
+                'language-content': 'الإندونيسية، الإنجليزية، الجاوية، العربية',
+                'javanese-script-label': 'الكتابة الجاوية:',
+                'javanese-script-content': 'ꦄꦏ꧀ꦱꦫꦗꦮꦧꦲꦱꦤ꧀ꦢꦸꦤꦶꦪ',
+                'javanese-latin-label': 'الجاوية باللاتينية:',
+                'javanese-latin-content': 'الكتابة الجاوية الجيدة',
+                'section-title-3': 'التعليم',
+                'education-list': '<li>المدرسة الابتدائية الحكومية 1 كيباتيهان (2013-2019)</li><li>المدرسة المتوسطة الحكومية 1 ويراسا (2021-2024)</li><li>المدرسة المهنية معارف نو تيرتو (2024 - الآن)</li>',
+                'section-title-4': 'المهارات',
+                'skills-list': '<li>تصميم الجرافيك باستخدام كانفا</li><li>تثبيت نظام دبيان 11</li><li>لعب الألعاب</li>',
+                'section-title-5': 'السيرة الذاتية / الخبرة',
+                'experience-content': 'شاركت في جولة دراسية إلى جاكرتا في الصف العاشر.',
+                'section-title-6': 'الإنجازات',
+                'achievements-list': '<li>المركز الثاني في سباق الجري</li><li>المركز الثاني في مسابقة اللغة الإنجليزية</li><li>المركز الأول في مسابقة لعبة فري فاير</li>',
+                'section-title-7': 'الاهتمامات والآمال',
+                'interests-title': 'الاهتمامات',
+                'interests-list': '<li><strong>التعلم:</strong> تعلم العملات المشفرة والتداول</li><li><strong>التكنولوجيا:</strong> مهتم بالكمبيوتر والإنترنت والشبكات</li>',
+                'future-hopes-title': 'آمال المستقبل',
+                'future-hopes-content': 'إسعاد والدي',
+                'section-title-8': 'الإحصاءات والهوايات',
+                'daily-activity-chart-title': 'الأنشطة اليومية',
+                'hobby-interest-chart-title': 'اهتمام الهواية',
+                'hobby-percentage-chart-title': 'نسبة الهواية',
+                'hobby-variation-chart-title': 'تنوع الهواية',
+                'section-title-9': 'ملخص البيانات',
+                'table-header-1': 'الفئة',
+                'table-header-2': 'الوصف',
+                'table-header-3': 'البيانات',
+                'table-header-4': 'النسبة المئوية',
+                'table-category-1': 'الإنجازات',
+                'table-description-1': 'العدد الإجمالي',
+                'table-description-2': 'الإنجازات الأكاديمية',
+                'table-description-3': 'الإنجازات غير الأكاديمية',
+                'table-category-2': 'الأنشطة الأسبوعية',
+                'table-description-4': 'إجمالي الساعات/أسبوع',
+                'table-description-5': 'المتوسط اليومي',
+                'table-category-3': 'الهوايات',
+                'table-description-6': 'الهواية الأكثر تكرارًا',
+                'table-data-1': 'لعب الألعاب',
+                'section-title-10': 'صورة المهارات',
+                'photo-caption': '',
+                'footer-quote': '"لا تستسلم من فشل واحد فقط"',
+            },
+        };
+
+        function setLanguage(lang) {
+            const elements = document.querySelectorAll('[data-lang]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-lang');
+                if (translations[lang][key] !== undefined) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+
+            const buttons = document.querySelectorAll('.lang-button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`.lang-button[onclick="setLanguage('${lang}')"]`).classList.add('active');
+        }
+
+        // Initialize with default language
+        window.onload = () => {
+            animate();
+            setLanguage('id');
+        };
+    </script>
+</body>
+</html>
